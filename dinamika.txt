@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Interaksi & Dinamika Sosial - 30 Soal Lengkap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --emerald-600: #059669;
+            --emerald-700: #047857;
+        }
+        body { 
+            background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 100%); 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden; 
+            touch-action: manipulation;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+        .hide { display: none !important; }
+        
+        .game-container {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr; 
+            gap: 1rem;
+            flex-grow: 1;
+            min-height: 0;
+        }
+
+        @media (max-width: 768px) {
+            .game-container {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr;
+            }
+            body { overflow-y: auto; }
+        }
+
+        .option-btn { 
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            min-height: 3.5rem; 
+            display: flex;
+            align-items: center;
+            font-size: 0.85rem;
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            text-align: left;
+            line-height: 1.3;
+            width: 100%;
+        }
+        .option-btn:hover:not(:disabled) { 
+            transform: translateX(5px);
+            background-color: white;
+            border-color: var(--emerald-600);
+        }
+        
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        .correct-pulse {
+            animation: pulse-green 1s infinite;
+            border-color: #10b981 !important;
+            background-color: #f0fdf4 !important;
+        }
+        .wrong-shake {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+            border-color: #ef4444 !important;
+            background-color: #fef2f2 !important;
+        }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-3px, 0, 0); }
+            40%, 60% { transform: translate3d(3px, 0, 0); }
+        }
+
+        .scroll-area {
+            overflow-y: auto;
+            max-height: 100%;
+            padding-right: 4px;
+        }
+        .scroll-area::-webkit-scrollbar { width: 4px; }
+        .scroll-area::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="p-2 md:p-4">
+
+    <!-- Header Perbaikan Sesuai Instruksi -->
+    <header class="w-full flex items-center justify-between bg-white/95 p-3 rounded-xl border border-slate-200 shadow-sm mb-3 shrink-0">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 bg-emerald-600 rounded-lg flex items-center justify-center text-white text-xl font-black shadow-md shrink-0">M</div>
+            <div>
+                <h3 class="text-xs md:text-sm font-extrabold text-slate-800 leading-none">SMK Merah Putih School Metro</h3>
+                <p class="text-[8px] md:text-[10px] font-bold text-emerald-600 uppercase tracking-widest mt-1">Projek IPAS • Lina Marwati, S.Pd.</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-4 md:space-x-8">
+            <div class="hidden sm:flex flex-col items-end">
+                <div class="flex items-center space-x-2 mb-1">
+                    <span id="progress-text" class="text-[10px] font-black text-emerald-600">1/30</span>
+                    <div class="h-1.5 w-24 md:w-32 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-emerald-500 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-emerald-600 text-white px-3 py-1.5 rounded-lg font-black text-xs md:text-sm shadow-sm">
+                SKOR: <span id="score-text">0</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow flex flex-col relative min-h-0">
+        <!-- Start Screen -->
+        <div id="start-screen" class="glass-card absolute inset-0 rounded-2xl flex flex-col items-center justify-center p-6 text-center z-50">
+            <div class="text-5xl mb-4">🏢</div>
+            <h1 class="text-2xl md:text-4xl font-black text-slate-900 mb-2 uppercase tracking-tight max-w-lg leading-tight">
+                Interaksi & Dinamika Sosial
+            </h1>
+            <p class="text-emerald-700 max-w-md mb-8 text-sm md:text-base font-bold leading-relaxed">
+                Manajemen Perkantoran dan Layanan Bisnis<br>
+                <span class="text-[10px] opacity-70 tracking-widest uppercase">Kumpulan 30 Skenario Profesional</span>
+            </p>
+            <button onclick="startSimulasi()" class="bg-emerald-600 text-white px-10 py-4 rounded-xl text-sm md:text-base font-black hover:bg-emerald-700 shadow-xl active:scale-95 transition-all">
+                MULAI SIMULASI SEKARANG
+            </button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="hide flex flex-col h-full min-h-0">
+            <div class="game-container">
+                <!-- Skenario Card -->
+                <div id="main-card" class="glass-card p-6 md:p-10 rounded-2xl flex flex-col justify-center relative overflow-hidden">
+                    <div id="category-tag" class="absolute top-6 left-6 text-[8px] md:text-[10px] font-black text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100 uppercase tracking-widest">KATEGORI</div>
+                    <p id="scenario" class="text-lg md:text-2xl text-slate-800 font-extrabold leading-tight mt-4"></p>
+                    
+                    <!-- Feedback Overlay -->
+                    <div id="feedback-container" class="hide absolute inset-0 bg-white/98 flex flex-col items-center justify-center p-6 z-20">
+                        <div id="feedback-icon" class="text-5xl mb-3"></div>
+                        <h4 id="feedback-title" class="text-lg font-black mb-2 uppercase tracking-tight"></h4>
+                        <p id="feedback-msg" class="text-center text-slate-600 text-sm font-medium max-w-sm mb-6 leading-relaxed"></p>
+                        <button id="next-btn" onclick="nextQuestion()" class="bg-slate-900 text-white px-8 py-3 rounded-xl text-sm font-bold flex items-center space-x-3 hover:bg-black transition-colors shadow-lg">
+                            <span>Pertanyaan Berikutnya</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Options Area -->
+                <div class="flex flex-col bg-white/40 rounded-2xl p-4 border border-white/50 shadow-sm min-h-0">
+                    <div id="options" class="scroll-area flex flex-col space-y-3 justify-center py-2">
+                        <!-- Options injected by JS -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Global Navigation Bar -->
+            <div class="mt-3 shrink-0">
+                <button onclick="backToHome()" class="flex items-center justify-center space-x-2 w-full py-3 text-slate-400 hover:text-emerald-700 font-bold text-[10px] transition-all bg-white/60 rounded-xl shadow-sm border border-slate-100 uppercase tracking-widest">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg>
+                    <span>Kembali ke Beranda Utama</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="hide glass-card absolute inset-0 rounded-2xl flex flex-col items-center justify-center p-8 text-center z-50">
+            <h2 class="text-xl font-black text-slate-800 uppercase mb-6 tracking-tight">Evaluasi Kompetensi Sosial</h2>
+            <div class="flex flex-col items-center justify-center gap-6 mb-8">
+                <div class="relative">
+                    <div id="final-score" class="text-7xl font-black text-emerald-600">0</div>
+                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Total Poin</div>
+                </div>
+                <div class="text-center">
+                    <div id="result-badge" class="mb-3 py-1 px-4 rounded-full inline-block font-black text-[10px] uppercase bg-emerald-100 text-emerald-800 border border-emerald-200 tracking-widest shadow-sm">PANGKAT</div>
+                    <p id="evaluation" class="text-slate-600 text-sm font-medium leading-relaxed max-w-sm mx-auto"></p>
+                </div>
+            </div>
+            <div class="flex flex-col space-y-3 w-full max-w-[240px]">
+                <button onclick="location.reload()" class="bg-emerald-600 text-white py-4 rounded-xl text-sm font-black hover:bg-emerald-700 shadow-md transition-all active:scale-95">ULANGI SIMULASI</button>
+                <button onclick="backToHome()" class="text-slate-400 font-bold text-[10px] uppercase tracking-widest py-2 hover:text-slate-600">MENU BERANDA</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            if (type === 'correct') {
+                oscillator.frequency.setValueAtTime(523, audioCtx.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.1);
+                gainNode.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            } else if (type === 'wrong') {
+                oscillator.type = 'sawtooth';
+                oscillator.frequency.setValueAtTime(220, audioCtx.currentTime);
+                gainNode.gain.setValueAtTime(0.03, audioCtx.currentTime);
+            } else {
+                oscillator.frequency.setValueAtTime(200, audioCtx.currentTime);
+                gainNode.gain.setValueAtTime(0.01, audioCtx.currentTime);
+            }
+            oscillator.start(); oscillator.stop(audioCtx.currentTime + 0.2);
+        }
+
+        const scenarios = [
+            { cat: "Sosialisasi Pegawai", q: "Pegawai baru tampak sulit berbaur selama satu pekan pertama. Sebagai senior, manakah tindakan paling profesional?", options: [ { text: "Mengabaikan situasinya agar ia belajar mandiri dalam menyesuaikan diri.", score: 3, title: "Laissez-faire", msg: "Membiarkan tanpa arah bisa membuat pegawai baru merasa tidak dihargai." }, { text: "Membuka obrolan santai untuk mengenalkan budaya tidak tertulis kantor.", score: 10, title: "Supportive", msg: "Tepat. Edukasi kultural yang rileks sangat membantu proses onboarding." }, { text: "Menegurnya secara langsung agar lebih aktif berkomunikasi demi kohesi tim.", score: 0, title: "Directive", msg: "Instruksi paksaan hanya akan menambah beban mental pegawai tersebut." } ] },
+            { cat: "Komunikasi Kantor", q: "Terjadi perdebatan yang mulai tidak sehat di grup WhatsApp kantor. Respon Anda?", options: [ { text: "Mengusulkan diskusi luring atau video call untuk klarifikasi.", score: 10, title: "Mediator", msg: "Benar. Konflik emosional paling baik diselesaikan melalui komunikasi verbal." }, { text: "Membiarkan percakapan berlangsung hingga atasan memberikan arahan resmi.", score: 4, title: "Passive", msg: "Sikap pasif bisa membiarkan toksisitas berkembang lebih luas." }, { text: "Memberikan data teknis secara panjang lebar di grup chat.", score: 2, title: "Technical", msg: "Media teks seringkali mendistorsi nada bicara meskipun argumen Anda benar." } ] },
+            { cat: "Integritas", q: "Anda menemukan celah sistem yang memungkinkan manipulasi data kehadiran tanpa terdeteksi.", options: [ { text: "Mengeksploitasi celah tersebut secara mandiri sebelum dilaporkan.", score: 0, title: "Unsafe", msg: "Mengeksploitasi celah tetaplah pelanggaran serius." }, { text: "Mendokumentasikan temuan dan segera melaporkannya ke unit kepatuhan.", score: 10, title: "Ethical", msg: "Sempurna. Melaporkan risiko sistemik adalah bukti integritas profesional." }, { text: "Mengabaikan hal tersebut selama tidak ada orang yang dirugikan.", score: 3, title: "Indifferent", msg: "Sikap permisif terhadap bug keamanan bisa berdampak fatal." } ] },
+            { cat: "Pelayanan Publik", q: "Seorang warga mengeluh sangat vokal karena prosedur digital dianggap rumit.", options: [ { text: "Menjelaskan bahwa semua aturan sudah baku dan tidak dapat diubah.", score: 3, title: "Legalistic", msg: "Kaku pada aturan tanpa empati akan memperburuk citra pelayanan." }, { text: "Mendengarkan keluhan secara empati dan mendampingi proses data hingga tuntas.", score: 10, title: "Altruistic", msg: "Tepat. Validasi emosional dan bantuan teknis adalah kunci solusi." }, { text: "Menyuruh warga untuk lebih bersabar dan mengikuti antrean sesuai nomor.", score: 0, title: "Dismissive", msg: "Mengabaikan keluhan menunjukkan rendahnya kualitas pelayanan." } ] },
+            { cat: "Digitalisasi", q: "Atasan mengarahkan tim menggunakan AI untuk proses data sensitif milik warga.", options: [ { text: "Menjalankan perintah tersebut sepenuhnya demi efisiensi laporan.", score: 4, title: "Pragmatic", msg: "Efisiensi tidak boleh mengabaikan risiko keamanan data pribadi." }, { text: "Meninjau aspek privasi data sebelum memprosesnya guna memitigasi risiko.", score: 10, title: "Security Aware", msg: "Bagus. Mempertanyakan aspek keamanan adalah tanggung jawab profesional." }, { text: "Menolak penggunaan teknologi baru karena merasa cara manual masih aman.", score: 2, title: "Luddite", msg: "Resistensi total terhadap teknologi justru akan menghambat sistem." } ] },
+            { cat: "Dinamika Sosial", q: "Seorang rekan berpengaruh sering menyindir hasil kerja Anda di depan staf lain.", options: [ { text: "Menemui rekan tersebut secara privat untuk diskusi asertif profesional.", score: 10, title: "Assertive", msg: "Terbaik. Komunikasi dua arah menunjukkan kematangan karakter." }, { text: "Mengabaikan sindirannya dan fokus memberikan hasil kerja berkualitas.", score: 7, title: "Resilient", msg: "Cukup baik, namun membiarkan sindiran merusak mental tim." }, { text: "Meminta bantuan atasan untuk memediasi konflik agar suasana kondusif.", score: 5, title: "Formalist", msg: "Langkah ini aman namun bisa dianggap kurang dewasa." } ] },
+            { cat: "Integritas Vendor", q: "Vendor yang merupakan kerabat Anda memberikan tawaran paling kompetitif dalam pengadaan.", options: [ { text: "Mendeklarasikan hubungan kekerabatan tersebut dan menarik diri dari seleksi.", score: 10, title: "Integrity", msg: "Sempurna. Menghindari benturan kepentingan adalah standar etika." }, { text: "Melanjutkan proses secara rahasia agar kantor dapat harga terbaik.", score: 0, title: "Conflict", msg: "Kerahasiaan dalam relasi vendor adalah benih nepotisme." }, { text: "Menganjurkan vendor agar memberikan diskon tambahan guna menghapus bias.", score: 2, title: "Naive", msg: "Diskon tidak menghilangkan fakta adanya hubungan bias." } ] },
+            { cat: "Pola Sosialisasi", q: "Pegawai baru salah melakukan prosedur penting saat Anda sedang sibuk.", options: [ { text: "Membantunya mengoreksi kesalahan sambil menjelaskan logika operasional.", score: 10, title: "Mentoring", msg: "Hebat. Menjelaskan 'alasan' di balik aturan membangun pemahaman kuat." }, { text: "Memintanya memperbaiki sendiri kesalahan itu sambil mempelajari manual.", score: 4, title: "Individual", msg: "Kurangnya bimbingan seringkali menyebabkan kesalahan berulang." }, { text: "Melaporkan insiden tersebut ke atasan sebagai catatan penilaian.", score: 0, title: "Punitive", msg: "Melaporkan kesalahan pemula tanpa pembinaan adalah langkah destruktif." } ] },
+            { cat: "Kritik Atasan", q: "Feedback dari atasan menurut Anda tidak sesuai dengan kenyataan di lapangan.", options: [ { text: "Meminta klarifikasi dengan membawa bukti data objektif guna meluruskan.", score: 10, title: "Objective", msg: "Diskusi berbasis data adalah cara terbaik meluruskan perspektif." }, { text: "Menerima kritik tersebut dengan lapang dada demi menjaga hubungan.", score: 4, title: "Compliant", msg: "Menerima kesalahan yang tidak dilakukan merusak profil profesionalitas." }, { text: "Mendiskusikan ketidakadilan feedback tersebut dengan rekan kerja lain.", score: 0, title: "Toxic", msg: "Membicarakan atasan di belakang hanya menciptakan atmosfer buruk." } ] },
+            { cat: "Uang Kantor", q: "Terdapat sisa anggaran kegiatan yang tidak tercatat dalam pelaporan rinci.", options: [ { text: "Melaporkan kelebihan dana ke bendahara dan meminta tanda terima resmi.", score: 10, title: "Accountable", msg: "Sangat baik. Akuntabilitas keuangan tidak boleh dikompromikan." }, { text: "Menggunakan dana untuk kebutuhan operasional tim yang mendesak.", score: 2, title: "Misuse", msg: "Dana organisasi harus digunakan sesuai peruntukan resminya." }, { text: "Menyimpan dana tersebut sebagai cadangan darurat kegiatan sosial.", score: 0, title: "Obscure", msg: "Dana tanpa pelaporan transparan adalah bibit manipulasi." } ] },
+            { cat: "Kerja Tim", q: "Anggota tim yang paling senior menolak menggunakan sistem pelaporan digital baru.", options: [ { text: "Menyisihkan waktu untuk mengajari beliau secara perlahan dan sabar.", score: 10, title: "Patient Mentor", msg: "Respek pada senioritas sambil mendorong kemajuan adalah kunci harmoni." }, { text: "Meminta atasan menegur beliau agar patuh pada aturan kantor.", score: 3, title: "Escalator", msg: "Konfrontasi formal bisa merusak hubungan kerja jangka panjang." }, { text: "Mengerjakan bagian laporan beliau agar pekerjaan tim tetap selesai.", score: 5, title: "Enabler", msg: "Membantu itu baik, tapi tidak menyelesaikan masalah ketergantungan teknologi." } ] },
+            { cat: "Interaksi Sosial", q: "Anda tidak sengaja mendengar rencana mogok kerja rekan-rekan karena kebijakan baru.", options: [ { text: "Mendorong rekan-rekan untuk melakukan mediasi resmi dengan manajemen.", score: 10, title: "Diplomat", msg: "Aspirasi sebaiknya disalurkan melalui jalur komunikasi formal yang sehat." }, { text: "Ikut bergabung sebagai bentuk solidaritas sesama rekan kerja.", score: 4, title: "Follower", msg: "Solidaritas tanpa analisis kebijakan bisa merugikan karier Anda." }, { text: "Segera melaporkan daftar nama rekan yang terlibat kepada pimpinan.", score: 0, title: "Snitch", msg: "Tindakan ini merusak kepercayaan sosial di lingkungan kerja Anda." } ] },
+            { cat: "Layanan Pelanggan", q: "Klien menuntut layanan di luar jam kerja resmi dengan alasan darurat.", options: [ { text: "Membantu jika benar-benar darurat atau mengarahkan ke sistem layanan mandiri.", score: 10, title: "Resourceful", msg: "Memberi solusi tanpa mengorbankan batasan profesional adalah ideal." }, { text: "Mengabaikan pesan klien karena jam kerja sudah selesai.", score: 3, title: "Rigid", msg: "Sikap terlalu kaku bisa merusak hubungan bisnis jangka panjang." }, { text: "Selalu melayani klien kapanpun demi mendapatkan predikat pegawai terbaik.", score: 2, title: "Overworker", msg: "Kurangnya batasan (boundary) akan menyebabkan burnout dengan cepat." } ] },
+            { cat: "Institusi Sosial", q: "Budaya kantor mengharuskan kumpul-kumpul setelah jam kerja, namun Anda ada acara keluarga.", options: [ { text: "Izin secara sopan dan hadir di kesempatan berikutnya untuk menjaga relasi.", score: 10, title: "Balanced", msg: "Keseimbangan antara kehidupan kerja dan pribadi menunjukkan kematangan." }, { text: "Memaksakan hadir meski hati tidak tenang karena takut dikucilkan.", score: 4, title: "Insecure", msg: "Tekanan sosial jangan sampai mengorbankan prioritas keluarga inti." }, { text: "Pulang begitu saja tanpa pamit karena itu adalah hak pribadi Anda.", score: 0, title: "Isolated", msg: "Kurangnya komunikasi akan membuat Anda dicap tidak loyal oleh rekan." } ] },
+            { cat: "Dinamika Sosial", q: "Jabatan yang Anda incar diberikan kepada orang lain yang Anda rasa kurang kompeten.", options: [ { text: "Tetap bekerja profesional dan meminta feedback untuk pengembangan diri.", score: 10, title: "Professional", msg: "Menerima kekalahan dengan elegan adalah tanda kepemimpinan masa depan." }, { text: "Mengurangi produktivitas sebagai bentuk protes diam terhadap keputusan tersebut.", score: 0, title: "Petty", msg: "Sikap kekanak-kanakan hanya membuktikan Anda memang belum layak promosi." }, { text: "Segera mencari pekerjaan di instansi lain karena merasa tidak dihargai.", score: 4, title: "Impulsive", msg: "Berpindah tanpa evaluasi hanya akan membawa masalah yang sama di tempat baru." } ] },
+            { cat: "Komunikasi", q: "Instruksi atasan berubah-ubah dalam waktu singkat sehingga tim bingung.", options: [ { text: "Meminta pertemuan singkat untuk menyinkronkan pemahaman dan prioritas.", score: 10, title: "Strategist", msg: "Klarifikasi adalah obat terbaik untuk ambiguitas dalam organisasi." }, { text: "Mengerjakan apa yang bisa dikerjakan sambil menunggu instruksi final.", score: 5, title: "Wait & See", msg: "Sikap pasif bisa membuang banyak sumber daya waktu tim." }, { text: "Mengeluhkan ketidakpastian tersebut kepada rekan setim lainnya.", score: 0, title: "Complainer", msg: "Mengeluh tanpa memberi solusi hanya akan menurunkan moral tim." } ] },
+            { cat: "Sosialisasi", q: "Rekan kerja sering menitipkan pekerjaan pribadinya kepada Anda.", options: [ { text: "Menolak secara halus dan menyarankan agar ia fokus pada tugasnya.", score: 10, title: "Assertive", msg: "Menetapkan batasan sangat penting untuk menjaga produktivitas Anda." }, { text: "Membantu sesekali jika pekerjaan Anda sendiri sudah benar-benar selesai.", score: 6, title: "Helper", msg: "Boleh saja, tapi hati-hati jangan sampai dimanfaatkan terus menerus." }, { text: "Melaporkan perilaku rekan tersebut kepada atasan secara langsung.", score: 3, title: "Rigid", msg: "Cobalah komunikasi personal terlebih dahulu sebelum eskalasi ke atasan." } ] },
+            { cat: "Etika Bisnis", q: "Anda melihat atasan menggunakan fasilitas kantor untuk kepentingan bisnis pribadinya.", options: [ { text: "Mencatat kejadian tersebut dan melaporkannya ke saluran whistleblowing anonim.", score: 10, title: "Whistleblower", msg: "Melindungi aset organisasi adalah kewajiban setiap individu di dalamnya." }, { text: "Berpura-pura tidak tahu karena takut kehilangan pekerjaan.", score: 3, title: "Complacent", msg: "Pembiaran adalah bentuk partisipasi pasif dalam pelanggaran etika." }, { text: "Ikut menggunakan fasilitas kantor untuk kepentingan pribadi Anda juga.", score: 0, title: "Corrupt", msg: "Meniru perilaku buruk hanya akan menjerumuskan karier Anda sendiri." } ] },
+            { cat: "Kerjasama", q: "Salah satu anggota tim tidak berkontribusi maksimal dalam proyek penting.", options: [ { text: "Mengajak bicara dari hati ke hati untuk mengetahui kendala yang ia hadapi.", score: 10, title: "Caring Leader", msg: "Mencari akar masalah (root cause) jauh lebih efektif daripada menghakimi." }, { text: "Mengerjakan bagian tugasnya agar proyek tim tidak terhambat.", score: 4, title: "Saviour", msg: "Ini hanya menyembunyikan masalah tanpa menyelesaikannya secara permanen." }, { text: "Mengeluarkan namanya dari daftar kontributor saat laporan final.", score: 0, title: "Aggressive", msg: "Tindakan sepihak tanpa diskusi hanya akan memicu konflik terbuka." } ] },
+            { cat: "Inovasi", q: "Anda memiliki ide efisiensi sistem tapi takut ditolak oleh tim yang sudah nyaman.", options: [ { text: "Membuat prototype kecil atau simulasi data untuk membuktikan manfaat ide Anda.", score: 10, title: "Innovator", msg: "Bukti nyata (evidence) selalu lebih meyakinkan daripada sekadar kata-kata." }, { text: "Menyimpan ide tersebut untuk diri sendiri agar tidak dicemooh.", score: 2, title: "Fearful", msg: "Ketakutan akan penolakan adalah penghambat terbesar kemajuan institusi." }, { text: "Langsung mempresentasikan ide tersebut di rapat besar tanpa persiapan.", score: 5, title: "Spontaneous", msg: "Tanpa data pendukung, ide bagus Anda akan sangat mudah dipatahkan." } ] },
+            { cat: "Integritas", q: "Seorang rekan menawarkan bantuan untuk mempercepat promosi Anda dengan imbalan tertentu.", options: [ { text: "Menolak dengan tegas karena percaya pada proses kompetensi objektif.", score: 10, title: "High Integrity", msg: "Karier yang dibangun di atas pondasi suap tidak akan pernah kokoh." }, { text: "Mempertimbangkan tawaran tersebut jika imbalannya masih masuk akal.", score: 0, title: "Transactionist", msg: "Suap adalah pelanggaran hukum dan etika berat di dunia profesional." }, { text: "Menanyakan kepada rekan lain apakah cara tersebut umum dilakukan.", score: 2, title: "Undecided", msg: "Mempertanyakan nilai dasar menunjukkan kelemahan prinsip moral Anda." } ] },
+            { cat: "Komunikasi", q: "Terjadi salah paham instruksi yang mengakibatkan kerugian kecil bagi kantor.", options: [ { text: "Segera mengakui kesalahan dan menawarkan solusi perbaikan secepatnya.", score: 10, title: "Responsible", msg: "Keberanian mengakui kesalahan adalah ciri profesional yang kredibel." }, { text: "Mencari kambing hitam atau alasan teknis untuk membela diri.", score: 0, title: "Blamer", msg: "Melempar tanggung jawab hanya akan menurunkan kepercayaan orang pada Anda." }, { text: "Diam saja dan berharap tidak ada orang yang menyadari kesalahan tersebut.", score: 2, title: "Ostrich", msg: "Menyembunyikan masalah biasanya justru akan membuat masalah makin besar." } ] },
+            { cat: "Dinamika Sosial", q: "Gaya bicara rekan kerja seringkali menyinggung perasaan orang lain termasuk Anda.", options: [ { text: "Memberikan feedback asertif bahwa gaya bicaranya mengganggu kenyamanan tim.", score: 10, title: "Assertive", msg: "Komunikasi terbuka mencegah penumpukan emosi negatif dalam lingkungan kerja." }, { text: "Membalas dengan gaya bicara yang sama agar ia merasakan hal yang sama.", score: 0, title: "Reactive", msg: "Membalas kebencian dengan kebencian hanya menciptakan lingkungan toksik." }, { text: "Membatasi interaksi dengannya hanya pada hal-hal pekerjaan saja.", score: 7, title: "Professional Distance", msg: "Langkah aman untuk menjaga kesehatan mental Anda sendiri." } ] },
+            { cat: "Sosialisasi", q: "Kantor mengadakan kegiatan bakti sosial di hari libur nasional Anda.", options: [ { text: "Ikut berpartisipasi sebagai wujud kepedulian sosial dan kedekatan tim.", score: 10, title: "Philanthropist", msg: "Kegiatan sosial membangun ikatan emosional tim di luar urusan teknis." }, { text: "Datang sebentar saja sekadar untuk absen kehadiran di depan atasan.", score: 4, title: "Formalist", msg: "Ketidaktulusan dalam berinteraksi sosial akan terbaca oleh rekan lain." }, { text: "Menolak datang karena hari libur adalah hak mutlak untuk istirahat.", score: 5, title: "Rights-Focused", msg: "Sah secara aturan, namun bisa kehilangan momen bonding yang berharga." } ] },
+            { cat: "Etika Pelayanan", q: "Seorang klien menawarkan hadiah mahal setelah urusannya selesai dengan cepat.", options: [ { text: "Menolak dengan sopan dan menjelaskan kebijakan anti-gratifikasi kantor.", score: 10, title: "Anti-Gratification", msg: "Integritas dalam pelayanan publik/bisnis adalah harga mati." }, { text: "Menerima hadiah tersebut karena itu dianggap sebagai ungkapan terima kasih.", score: 0, title: "Unethical", msg: "Hadiah pribadi atas tugas kedinasan termasuk kategori gratifikasi." }, { text: "Menerima lalu mendonasikannya atas nama kantor kepada panti asuhan.", score: 4, title: "Altruistic But Wrong", msg: "Menerima gratifikasi tetap salah meski tujuannya untuk donasi." } ] },
+            { cat: "Pengembangan Diri", q: "Terdapat pelatihan teknologi baru, namun Anda merasa sudah terlalu senior untuk belajar lagi.", options: [ { text: "Tetap antusias belajar karena dunia kerja terus berubah secara dinamis.", score: 10, title: "Lifelong Learner", msg: "Adaptabilitas adalah kunci untuk tetap relevan di industri manapun." }, { text: "Mengikuti pelatihan hanya karena instruksi wajib dari atasan.", score: 5, title: "Compliance", msg: "Belajar tanpa motivasi intrinsik tidak akan membuahkan hasil maksimal." }, { text: "Memberikan kuota pelatihan tersebut kepada staf yang lebih muda saja.", score: 3, title: "Resigned", msg: "Menyerah pada teknologi berarti membiarkan diri Anda tertinggal zaman." } ] },
+            { cat: "Konflik Sosial", q: "Dua rekan kerja Anda sedang berkonflik hebat dan mengganggu suasana ruang kantor.", options: [ { text: "Mengajak mereka untuk tenang dan menawarkan diri sebagai pendengar netral.", score: 10, title: "Peacekeeper", msg: "Inisiatif mendamaikan konflik menunjukkan kematangan emosional Anda." }, { text: "Melaporkan kegaduhan tersebut kepada bagian HRD atau keamanan.", score: 5, title: "Procedural", msg: "Langkah ini tepat jika konflik sudah menjurus ke arah fisik atau verbal kasar." }, { text: "Mendengarkan percakapan mereka untuk mengetahui siapa yang benar.", score: 0, title: "Gossip-Seeker", msg: "Mengambil keuntungan informasi dari konflik orang lain adalah tindakan buruk." } ] },
+            { cat: "Interaksi", q: "Seorang warga/klien terus bertanya hal yang sama berulang kali karena kurang paham.", options: [ { text: "Tetap sabar dan mencoba menjelaskan dengan analogi atau bahasa yang lebih sederhana.", score: 10, title: "Patient Communicator", msg: "Kesabaran dalam edukasi klien adalah bentuk pelayanan prima." }, { text: "Meminta rekan lain untuk menggantikan Anda melayani orang tersebut.", score: 3, title: "Avoidant", msg: "Menghindari tantangan komunikasi tidak melatih kesabaran Anda." }, { text: "Menunjukkan ekspresi kesal agar ia menyadari bahwa ia membuang waktu Anda.", score: 0, title: "Impolite", msg: "Ekspresi negatif akan merusak reputasi Anda dan institusi tempat Anda bekerja." } ] },
+            { cat: "Institusi Sosial", q: "Ada kebijakan baru yang menurut Anda akan merugikan efisiensi tim dalam jangka panjang.", options: [ { text: "Menyusun kajian tertulis berisi analisis risiko dan usulan perbaikan kebijakan.", score: 10, title: "Analytical Pro", msg: "Kritik konstruConstructive kritik berbasis data selalu lebih dihargai oleh pimpinan." }, { text: "Menerima saja tanpa protes karena pimpinan pasti sudah mempertimbangkannya.", score: 4, title: "Loyalist", msg: "Kesetiaan buta tidak membantu organisasi mendeteksi potensi kesalahan." }, { text: "Menghasut rekan lain untuk menolak kebijakan tersebut secara masal.", score: 0, title: "Instigator", msg: "Provokasi negatif tanpa solusi hanya akan menciptakan kekacauan internal." } ] },
+            { cat: "Dinamika", q: "Kantor Anda pindah ke lokasi baru yang jauh lebih kecil dan kurang nyaman.", options: [ { text: "Membantu menata ruang baru agar seefisien mungkin dan tetap produktif.", score: 10, title: "Adaptive", msg: "Fokus pada solusi daripada lingkungan fisik menunjukkan mentalitas pemenang." }, { text: "Terus mengeluhkan fasilitas baru tersebut kepada setiap orang yang Anda temui.", score: 0, title: "Whiner", msg: "Keluhan yang berulang-ulang tidak akan mengubah keadaan, hanya menambah stres." }, { text: "Meminta izin bekerja dari rumah (WFH) secara permanen tanpa alasan jelas.", score: 2, title: "Opportunist", msg: "Memanfaatkan situasi sulit demi kenyamanan pribadi kurang profesional." } ] }
+        ];
+
+        let currentIdx = 0;
+        let score = 0;
+        let selectedScenarios = [];
+
+        function startSimulasi() {
+            playSound('click');
+            selectedScenarios = [...scenarios].sort(() => Math.random() - 0.5);
+            currentIdx = 0;
+            score = 0;
+            document.getElementById('score-text').innerText = score;
+            document.getElementById('start-screen').classList.add('hide');
+            document.getElementById('result-screen').classList.add('hide');
+            document.getElementById('game-screen').classList.remove('hide');
+            showQuestion();
+        }
+
+        function backToHome() {
+            playSound('click');
+            document.getElementById('game-screen').classList.add('hide');
+            document.getElementById('result-screen').classList.add('hide');
+            document.getElementById('start-screen').classList.remove('hide');
+        }
+
+        function showQuestion() {
+            const data = selectedScenarios[currentIdx];
+            const progress = ((currentIdx + 1) / selectedScenarios.length) * 100;
+            
+            document.getElementById('progress-text').innerText = `${currentIdx + 1}/${selectedScenarios.length}`;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            document.getElementById('scenario').innerText = data.q;
+            document.getElementById('category-tag').innerText = data.cat;
+            
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = '';
+            
+            data.options.forEach((opt) => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn border border-slate-200 rounded-xl font-bold text-slate-700 bg-white shadow-sm mb-1";
+                btn.innerText = opt.text;
+                btn.onclick = () => selectOption(opt, btn);
+                optionsDiv.appendChild(btn);
+            });
+
+            document.getElementById('feedback-container').classList.add('hide');
+        }
+
+        function selectOption(opt, btn) {
+            const allBtns = document.querySelectorAll('.option-btn');
+            allBtns.forEach(b => { b.disabled = true; b.classList.add('opacity-30'); });
+            btn.classList.remove('opacity-30', 'border-slate-200');
+            
+            if (opt.score >= 8) {
+                playSound('correct');
+                btn.classList.add('correct-pulse');
+            } else {
+                playSound('wrong');
+                btn.classList.add('wrong-shake');
+            }
+            
+            score += opt.score;
+            document.getElementById('score-text').innerText = score;
+            
+            document.getElementById('feedback-title').innerText = opt.title;
+            document.getElementById('feedback-msg').innerText = opt.msg;
+            
+            const fbTitle = document.getElementById('feedback-title');
+            const fbIcon = document.getElementById('feedback-icon');
+            if (opt.score >= 8) {
+                fbIcon.innerText = "🏆";
+                fbTitle.className = "text-lg font-black mb-1 text-emerald-600";
+            } else if (opt.score >= 4) {
+                fbIcon.innerText = "💡";
+                fbTitle.className = "text-lg font-black mb-1 text-yellow-600";
+            } else {
+                fbIcon.innerText = "⚠️";
+                fbTitle.className = "text-lg font-black mb-1 text-red-600";
+            }
+            document.getElementById('feedback-container').classList.remove('hide');
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            currentIdx++;
+            if (currentIdx < selectedScenarios.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('game-screen').classList.add('hide');
+            document.getElementById('result-screen').classList.remove('hide');
+            const finalScore = score;
+            const maxScore = selectedScenarios.length * 10;
+            const percentage = (finalScore / maxScore) * 100;
+            document.getElementById('final-score').innerText = finalScore;
+            
+            let evalText = "";
+            let badge = "";
+            if (percentage >= 90) {
+                badge = "Professional Sage";
+                evalText = "Luar biasa! Anda memiliki integritas dan kecerdasan sosial yang sempurna untuk dunia kerja.";
+            } else if (percentage >= 70) {
+                badge = "Pragmatic Pro";
+                evalText = "Sangat baik. Anda memahami dinamika kantor, namun tetap pertajam prinsip integritas Anda.";
+            } else {
+                badge = "Ethics Apprentice";
+                evalText = "Cukup. Fokuslah belajar cara berkomunikasi asertif dan menjunjung tinggi kode etik organisasi.";
+            }
+            document.getElementById('result-badge').innerText = badge;
+            document.getElementById('evaluation').innerText = evalText;
+        }
+    </script>
+</body>
+</html>
